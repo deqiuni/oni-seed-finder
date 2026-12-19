@@ -1,0 +1,19 @@
+# 编译产物
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.user
+
+# 临时文件
+*.tmp
+*.log
+part*.csv
+big*.csv
+biglog*.txt
+bigerr*.txt
+
+# 个人路径/配置
+.vs/
+.vscode/
