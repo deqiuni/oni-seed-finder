@@ -108,6 +108,22 @@ OniProbe.exe batch expansion1::clusters/SandstoneStartCluster 2001 10000 out.csv
 
 ---
 
+## 相关项目
+
+做同样事情的成熟工具，值得先看：
+
+| 项目 | 说明 |
+|---|---|
+| [onimaxxing.com](https://onimaxxing.com/) | 同类工具站，提供 worldgen 预览、种子搜索（seed gambling）、存档编辑、世界生成编辑等。引擎为 WASM 版，可在浏览器直接使用，功能比本项目更全面，界面为英文 |
+| [@onimaxxing/worldgen-node](https://www.npmjs.com/package/@onimaxxing/worldgen-node) | 上述站点的 WASM worldgen 引擎，可被 Node 项目直接调用 |
+| [toolsnotincluded.net](https://toolsnotincluded.net/) | 经典的网页版种子/地图查询工具 |
+
+本项目的定位是**补充**而非替代：
+
+- 中文文档与中文社区说明
+- 提供 Spaced Out 类地星群的批量扫描数据（CSV），可直接筛选，不用自己算
+- 离线 .NET 方案，不依赖网页服务
+
 ## 免责声明
 
 - 本项目不包含《缺氧》的任何游戏文件。使用时需要你自行拥有正版游戏。
