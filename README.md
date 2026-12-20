@@ -103,8 +103,24 @@ OniProbe.exe batch expansion1::clusters/SandstoneStartCluster 2001 10000 out.csv
 
 `data/` 下是批量扫描结果，格式为 UTF-8 CSV，字段见上表。
 
+| 文件 | 覆盖种子 | 行数 | 说明 |
+|---|---|---|---|
+| `dlc_all_1_42k.csv` | 1 ~ 42000 | 41,546 | **推荐使用**，统一新表头，含全部字段 |
+| `seeds_top.md` | — | — | 按条件筛出的候选清单 |
+
+- 全部数据为同一套工具、同一天生成，表头统一，可直接用 pandas/Excel 分析。
 - 扫描基于 **默认世界生成设置**（未开启生态融入/小行星碎片）。开启这些设置后坐标会改变。
 - 泉的类型在 Spaced Out 中由星球模板固定，种子主要影响坐标。
+- 个别种子会因地形生成异常失败（约 1%），失败种子不会出现在 CSV 中，属正常现象。
+
+筛选示例（温水泉 ≥2、起始星遗迹 ≤8、有铜火山）：
+
+```python
+import pandas as pd
+df = pd.read_csv("dlc_all_1_42k.csv")
+hit = df[(df.startWarm >= 2) & (df.startPoi <= 8) & (df.copperCount >= 1)]
+print(hit[["seed", "startWarm", "startPoi", "waterCount", "coldWaterDist"]])
+```
 
 ---
 
