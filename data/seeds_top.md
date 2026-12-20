@@ -1,6 +1,6 @@
 # Spaced Out 类地星群：4 万种子筛选结果
 
-数据文件：`dlc_4w.csv`（39,571 个有效种子，种子范围 2001 ~ 42000）
+数据文件：`dlc_all_1_42k.csv`（41,546 个有效种子，种子范围 1 ~ 42000）
 
 ## 筛选条件
 
@@ -71,7 +71,7 @@
 
 ## 如何自行筛选
 
-`dlc_4w.csv` 每列含义：
+`dlc_all_1_42k.csv` 每列含义：
 
 | 列 | 含义 |
 |---|---|
@@ -92,7 +92,7 @@
 示例（PowerShell）：
 
 ```powershell
-$rows = Import-Csv data\dlc_4w.csv
+$rows = Import-Csv data\dlc_all_1_42k.csv
 $hit  = $rows | Where-Object { $_.ok -eq '1' -and [int]$_.startWarm -ge 3 }
 $hit  | Sort-Object { [int]$_.startPoi } | Select-Object -First 20
 ```
